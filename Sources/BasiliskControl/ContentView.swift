@@ -301,6 +301,7 @@ struct ContentView: View {
                 sectionHeading("Device connection", detail: "Direct USB HID · no kernel extension", symbol: "cable.connector")
                 LabeledContent("Model", value: "Razer Basilisk Ultimate")
                 LabeledContent("Transport", value: model.status?.connection ?? "Disconnected")
+                LabeledContent("Status refresh", value: "Manual · no background polling")
                 LabeledContent("USB ID", value: model.status.map { String(format: "1532:%04X", $0.productID) } ?? "1532:0086 / 1532:0088")
                 LabeledContent("Last reading") {
                     if let date = model.updatedAt { Text(date, style: .time) }

@@ -34,7 +34,7 @@ final class AppModel: ObservableObject {
     @Published var presets: [Preset] = []
     private let service = DeviceService()
     private let storageKey = "BasiliskControl.presets.v1"
-    private var pollingTask: Task<Void, Never>?
+    private var didConnectOnLaunch = false
 
     init() {
         if let data = UserDefaults.standard.data(forKey: storageKey),
@@ -52,18 +52,15 @@ final class AppModel: ObservableObject {
     var batteryLabel: String { status?.battery.map { "\($0)%" } ?? "—" }
     var menuLabel: String { status == nil ? "Basilisk" : "\(batteryLabel)" }
 
-    func startMonitoring() {
-        guard pollingTask == nil else { return }
-        pollingTask = Task {
-            await refresh(loadDrafts: true)
-            while !Task.isCancelled {
-                do { try await Task.sleep(nanoseconds: 30_000_000_000) } catch { return }
-                await refresh(quiet: true)
-            }
-        }
+    func connectOnLaunch() async {
+        guard !didConnectOnLaunch else { return }
+        didConnectOnLaunch = true
+        // Do not poll the receiver in the background: queries can interfere
+        // with the mouse's sleep behavior. Later reads require a user action.
+        await refresh(loadDrafts: true)
     }
 
-    func refresh(loadDrafts: Bool = false, quiet: Bool = false) async {
+    func refresh(loadDrafts: Bool = false) async {
         guard !busy else { return }
         busy = true
         defer { busy = false; hasScanned = true }
@@ -72,14 +69,8 @@ final class AppModel: ObservableObject {
             let newlyConnected = status == nil || status?.productID != next.productID
             status = next; updatedAt = Date()
             if loadDrafts || newlyConnected { loadDeviceValues() }
-            if !quiet || newlyConnected {
-                message = next.warning.isEmpty ? "Connected. Device readings are up to date." : next.warning
-                isError = !next.warning.isEmpty
-            } else if !next.warning.isEmpty {
-                message = next.warning; isError = true
-            } else if isError {
-                message = "Connected. Device readings are up to date."; isError = false
-            }
+            message = next.warning.isEmpty ? "Connected. Device readings are up to date." : next.warning
+            isError = !next.warning.isEmpty
         } catch {
             status = nil; updatedAt = nil
             message = error.localizedDescription; isError = true

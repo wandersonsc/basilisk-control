@@ -4,6 +4,15 @@ Document user-visible changes here. Entries under Unreleased are not a published
 
 ## Unreleased
 
+## 0.1.1 — 2026-11-30
+
+### Fixed
+
+- Removed the status queries that ran every 30 seconds, including with the window closed. Receiver queries may interfere with sleep; their actual battery impact still needs a hardware comparison.
+- Refresh now occurs once on launch or after an explicit user action. The menu bar labels readings as manual and shows their timestamp.
+
+## 0.1.0 — initial version
+
 ### Added
 
 - Initial native macOS app source for Basilisk Ultimate wired and receiver connections.

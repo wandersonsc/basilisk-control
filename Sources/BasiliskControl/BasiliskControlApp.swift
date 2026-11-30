@@ -11,7 +11,7 @@ struct BasiliskControlApp: App {
         WindowGroup("Basilisk Control", id: "main") {
             ContentView(model: model)
                 .preferredColorScheme(.dark)
-                .task { model.startMonitoring() }
+                .task { await model.connectOnLaunch() }
         }
         .defaultSize(width: 1040, height: 760)
         .windowStyle(.hiddenTitleBar)
@@ -42,6 +42,10 @@ struct MenuPanel: View {
             Text("Battery: \(model.batteryLabel)\(status.charging == true ? " • Charging" : "")")
             if let x = status.x, let y = status.y { Text("DPI: \(x) × \(y)") }
         }
+        if let date = model.updatedAt {
+            Text("Read at \(date.formatted(date: .omitted, time: .shortened))")
+        }
+        Text("Status refresh: manual")
         Divider()
         Menu("Apply Preset") {
             ForEach(model.presets) { preset in

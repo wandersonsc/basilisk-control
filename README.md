@@ -44,13 +44,21 @@ For a noninteractive build, run `./scripts/build-app.sh`. Add `--universal` to c
 - **Performance:** hardware DPI from 100 to 20,000 in increments of 50, linked or separate X/Y axes, and polling at 125, 500, or 1000 Hz. Apply buttons write settings and verify them by reading back.
 - **Lighting:** static color, spectrum cycling, or off; brightness; wheel, logo, left side, right side, or all zones. Values shown are drafts, not readings of existing effects. Commands require a valid device acknowledgment; the actual effect still needs verification on your firmware.
 - **Presets:** save DPI and polling combinations locally on this Mac; apply from the app or menu bar. Names are case insensitive; saving an existing name replaces it. Up to 30 presets.
-- **Status:** live battery percentage, charging status, DPI, polling, connection, and refresh timestamp. Polls every 30 seconds while the app runs, including when its window is closed. ⌘R refreshes manually.
+- **Status:** last-read battery percentage, charging status, DPI, polling, connection, and refresh timestamp. Reads once on launch, then only when you click Refresh (⌘R) or apply a setting. Version 0.1.1 removes periodic background polling so the app does not continually query an idle mouse. The menu bar shows when readings were taken.
 
 Changing a draft, saving a preset, launching, or reconnecting never writes device settings. Apply commands are the only write path. Some commands request variable storage, following the documented protocol, so changes may survive closing the app or a power cycle depending on firmware. The app does not edit the hardware profile slots or automatically reapply presets.
 
 **Not included:** button remapping, macros, clutch assignments, hardware DPI stages, per-application switching, onboard profile editing, and individual addressing of all 14 LEDs. The scroll resistance dial is mechanical. This utility does not replace every Synapse feature.
 
 ## First hardware check
+
+### Battery drain comparison
+
+Version 0.1.0 queried the receiver every 30 seconds, including with its window closed. Those queries may interfere with device sleep; physical battery impact has not been established. Version 0.1.1 removes that timer. Fully quit the old copy using its menu bar **Quit** command before opening the update.
+
+To compare battery use, keep lighting, polling rate, and mouse usage the same and compare equal periods with the old app fully quit versus the update running. Use Refresh only at the start and end to record readings. A percentage drop is a gauge reading, not a measured battery-capacity test. If drain continues with the app fully quit, compare with lighting off and investigate charging or battery condition separately. The app never changes lighting or polling rate merely by opening.
+
+### Device controls
 
 1. Start with the USB data cable. Confirm the connection, battery, current DPI, and polling readings. Unknown values display `—`; a partial read failure is shown explicitly.
 2. Note your original DPI. Apply a different DPI, confirm cursor behavior and the refreshed value, then restore it.
