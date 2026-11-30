@@ -8,6 +8,8 @@ A native SwiftUI app for the **Razer Basilisk Ultimate**, with direct USB HID co
 
 ## Download a built app
 
+**Battery update (0.1.1):** background status polling has been removed. The updated universal app is being built in [run 46474236357](https://github.com/wandersonsc/basilisk-control/actions/runs/46474236357). Download its artifact once that run succeeds. The older 0.1.0 download below still polls every 30 seconds and does not contain this change. Actual battery-life improvement needs a comparison on physical hardware.
+
 Open [GitHub Actions](https://github.com/wandersonsc/basilisk-control/actions/workflows/macos.yml) and select a successful **Native macOS build** run for `main`. Under **Artifacts**, download **Basilisk-Control-macOS-universal** while signed in to GitHub. Artifacts are retained for 30 days.
 
 The first verified build is available [here](https://github.com/wandersonsc/basilisk-control/actions/runs/43945853147/artifacts/14263559490) until December 16, 2026. For later builds, use the workflow page above.
